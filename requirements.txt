@@ -2,3 +2,6 @@ pandas
 pyarrow
 SQLAlchemy
 pytest
+rank_bm25
+sentence_transformers
+torch
