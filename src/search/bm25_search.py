@@ -41,8 +41,10 @@ class BM25Search:
 
         results = []
 
-        for index, score in ranked[:top_k]:
-            if score <= 0:
+        for index, score in ranked:
+            document_tokens = self.tokenized_documents[index]
+
+            if not any(token in document_tokens for token in tokens):
                 continue
 
             document = self.documents[index]
@@ -54,5 +56,8 @@ class BM25Search:
                 "score": float(score),
                 "matched_by": ["bm25"]
             })
+
+            if len(results) >= top_k:
+                break
 
         return results
