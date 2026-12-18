@@ -5,3 +5,4 @@ pytest
 PyYAML
 sentence-transformers
 numpy
+mcp[cli]>=2,<3
