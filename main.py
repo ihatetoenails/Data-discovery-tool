@@ -1,39 +1,61 @@
-from src.datacatalog import DataCatalog
+import argparse
+import json
+import logging
+
+from src.catalog_validator import validate_catalog
+from src.pipeline import build_catalog, load_config
+from src.search import load_engine, search
 from search_questions import search_questions
 
 
+def setup_logging():
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s %(levelname)s %(message)s"
+    )
+
+
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--config", default="config.yaml")
+    parser.add_argument("--query", default="")
+    parser.add_argument("--skip-scan", action="store_true")
+    args = parser.parse_args()
 
-    catalog = DataCatalog()
+    setup_logging()
+    logger = logging.getLogger(__name__)
 
-    catalog.load_from_json("data/catalog.json")
+    config = load_config(args.config)
+    catalog_path = config.get("catalog_path", "data/catalog.json")
 
-    print("Каталог успешно загружен")
+    if args.skip_scan:
+        logger.info("Сканирование пропущено, загружаю готовый каталог")
+    else:
+        logger.info("Запускаю сбор метаданных")
+        catalog = build_catalog(args.config)
+        errors = validate_catalog(catalog)
 
-    print("\nСписок источников:")
+        if errors:
+            logger.error("Каталог собран с ошибками:")
 
-    for source in catalog.get_sources():
-        print(source["source_id"])
+            for error in errors:
+                logger.error("- %s", error)
 
-    print("\nПоиск таблиц:")
+            return 1
 
-    results = catalog.search_tables("Customer")
+        logger.info("Каталог успешно собран и проверен")
 
-    for result in results:
-        print(result)
+    logger.info("Загружаю поисковый модуль")
+    load_engine(catalog_path)
 
-    print("\nПоиск колонок:")
+    queries = [args.query] if args.query else search_questions
 
-    results = catalog.search_columns("Email")
+    for query in queries:
+        result = search(query)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
 
-    for result in results:
-        print(result)
-
-    print("\nТестовые вопросы:")
-
-    for number, question in enumerate(search_questions, start=1):
-        print(f"{number}. {question}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -12,6 +12,8 @@ from sqlalchemy import MetaData, Table, create_engine, func, inspect, select
 from sqlalchemy.engine import make_url
 from sqlalchemy.exc import SQLAlchemyError
 
+from src.column_quality import calc_stats, detect_tags
+
 SUPPORTED_SUFFIXES = {".csv", ".parquet"}
 CSV_CHUNK_SIZE = 50_000   #строки читаются кусками, чтобы не держать файл в памяти
 
@@ -32,6 +34,8 @@ class ConfigError(ConnectorError):
 class ColumnInfo:
     name: str
     type: str
+    tags: list[str] = field(default_factory=list)
+    stats: dict[str, Any] = field(default_factory=dict)
 
 @dataclass
 class ObjectInfo:
@@ -106,16 +110,34 @@ class BaseConnector(ABC):
     def get_samples(self, name: str, limit: int) -> list[dict[str, Any]]:
         """Первые limit строк как список словарей (сырые значения)."""
 
+    @abstractmethod
+    def get_column_values(self, name: str) -> dict[str, list[Any]]:
+        """Значения колонок для статистики и меток."""
+
     #общая логика, одинаковая для всех источников
     def describe(self, name: str, sample_size: int = 5) -> ObjectInfo:
         sample_size = max(self.SAMPLE_MIN, min(sample_size, self.SAMPLE_MAX))
         samples = self.get_samples(name, sample_size)
+        columns = self._fill_column_quality(name, self.get_columns(name))
         return ObjectInfo(
             name=name,
-            columns=self.get_columns(name),
+            columns=columns,
             row_count=self.count_rows(name),
             sample_rows=[{k: to_jsonable(v) for k, v in row.items()} for row in samples],
         )
+
+    def _fill_column_quality(self, name: str, columns: list[ColumnInfo]) -> list[ColumnInfo]:
+        values_by_column = self.get_column_values(name)
+
+        for column in columns:
+            values = values_by_column.get(column.name, [])
+            column.stats = {
+                key: to_jsonable(value)
+                for key, value in calc_stats(values).items()
+            }
+            column.tags = detect_tags(column.name, values)
+
+        return columns
 
     def describe_all(self) -> list[ObjectInfo]:
         return [self.describe(name) for name in self.list_objects()]
@@ -177,6 +199,17 @@ class SQLConnector(BaseConnector):
         table = self._table(name)
         result = self._conn.execute(select(table).limit(limit))
         return [dict(row._mapping) for row in result]
+
+    def get_column_values(self, name: str) -> dict[str, list[Any]]:
+        table = self._table(name)
+        rows = self._conn.execute(select(table)).mappings().all()
+        values = {column.name: [] for column in self.get_columns(name)}
+
+        for row in rows:
+            for column_name in values:
+                values[column_name].append(row.get(column_name))
+
+        return values
 
     def _table(self, name: str) -> Table:
         """Подгружает структуру таблицы из БД (reflection)."""
@@ -265,6 +298,20 @@ class FileConnector(BaseConnector):
 
         df = pd.read_csv(path, sep=self.sep, encoding=self.encoding, nrows=limit)
         return self._records(df.head(limit))
+
+    def get_column_values(self, name: str) -> dict[str, list[Any]]:
+        path = self._path(name)
+
+        if self._is_parquet(path):
+            dataframe = pd.read_parquet(path)
+        else:
+            dataframe = pd.read_csv(path, sep=self.sep, encoding=self.encoding)
+
+        dataframe = dataframe.astype(object).where(dataframe.notna(), None)
+        return {
+            str(column): dataframe[column].tolist()
+            for column in dataframe.columns
+        }
 
     def _path(self, name: str) -> Path:
         path = self.root / name

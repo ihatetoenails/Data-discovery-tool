@@ -2,3 +2,6 @@ pandas
 pyarrow
 SQLAlchemy
 pytest
+PyYAML
+sentence-transformers
+numpy

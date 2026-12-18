@@ -1,0 +1,140 @@
+Отчёт по поиску, неделя 2
+K = 5
+Запросов: 16
+
+Режим: bm25
+Средний Precision@5: 0.350
+Средний Recall@5: 1.000
+
+Удачные запросы:
+- Где хранятся данные о клиентах?
+  найдено: files.Invoice.csv, chinook_db.Invoice, chinook_db.Customer
+- Найди информацию о платежах и транзакциях
+  найдено: files.Invoice.csv, chinook_db.Invoice, files.InvoiceLine.csv, chinook_db.InvoiceLine
+- В каких таблицах есть электронная почта?
+  найдено: chinook_db.Customer, chinook_db.Employee
+- Где можно посмотреть информацию о сотрудниках?
+  найдено: chinook_db.Employee
+- Найди таблицу с клиентами
+  найдено: files.Invoice.csv, chinook_db.Invoice, chinook_db.Customer
+- Найди таблицу с сотрудниками
+  найдено: chinook_db.Employee
+- Найди все таблицы с колонкой Email
+  найдено: chinook_db.Customer, chinook_db.Employee
+- Найди таблицу с информацией о заказах
+  найдено: files.InvoiceLine.csv, chinook_db.InvoiceLine, files.Invoice.csv, chinook_db.Invoice
+- Найди таблицы с информацией о транзакциях
+  найдено: files.InvoiceLine.csv, chinook_db.InvoiceLine, files.Invoice.csv, chinook_db.Invoice
+- Где лежат музыкальные треки?
+  найдено: chinook_db.PlaylistTrack, files.InvoiceLine.csv, chinook_db.InvoiceLine, files.Track.parquet, chinook_db.Track
+- Покажи таблицы с альбомами
+  найдено: chinook_db.Album, files.Track.parquet, chinook_db.Track
+- Найди данные об исполнителях
+  найдено: chinook_db.Artist, chinook_db.Album
+- В какой таблице есть телефон клиента?
+  найдено: chinook_db.Customer, files.Track.parquet, chinook_db.Track, chinook_db.Employee, files.Invoice.csv
+- Где хранятся плейлисты?
+  найдено: chinook_db.PlaylistTrack, chinook_db.Playlist
+- Найди жанры музыки
+  найдено: chinook_db.Genre, files.Track.parquet, chinook_db.Track
+- Какие таблицы содержат адрес?
+  найдено: files.Invoice.csv, chinook_db.Invoice, chinook_db.Customer, chinook_db.Employee
+
+Частично удачные запросы:
+- нет
+
+Неудачные запросы:
+- нет
+
+Режим: semantic
+Средний Precision@5: 0.263
+Средний Recall@5: 0.781
+
+Удачные запросы:
+- Где хранятся данные о клиентах?
+  найдено: chinook_db.Customer, chinook_db.Invoice, chinook_db.Employee, files.Invoice.csv, chinook_db.InvoiceLine
+- Где можно посмотреть информацию о сотрудниках?
+  найдено: chinook_db.Employee, chinook_db.Customer, chinook_db.InvoiceLine, chinook_db.Invoice, chinook_db.Artist
+- Найди таблицу с клиентами
+  найдено: chinook_db.PlaylistTrack, chinook_db.Invoice, chinook_db.Customer, chinook_db.InvoiceLine, chinook_db.Playlist
+- Найди таблицу с сотрудниками
+  найдено: chinook_db.Employee, chinook_db.InvoiceLine, chinook_db.PlaylistTrack, chinook_db.Customer, chinook_db.Invoice
+- Где лежат музыкальные треки?
+  найдено: chinook_db.Album, files.Track.parquet, chinook_db.Track, chinook_db.Artist, files.InvoiceLine.csv
+- Покажи таблицы с альбомами
+  найдено: chinook_db.Album, chinook_db.Track, chinook_db.PlaylistTrack, chinook_db.Artist, chinook_db.Playlist
+- Найди данные об исполнителях
+  найдено: chinook_db.Artist, chinook_db.Album, chinook_db.Track, chinook_db.PlaylistTrack, chinook_db.Employee
+- В какой таблице есть телефон клиента?
+  найдено: chinook_db.Customer, chinook_db.Invoice, chinook_db.Employee, chinook_db.InvoiceLine, chinook_db.Playlist
+- Где хранятся плейлисты?
+  найдено: chinook_db.Album, chinook_db.Playlist, chinook_db.PlaylistTrack, chinook_db.Artist, files.InvoiceLine.csv
+
+Частично удачные запросы:
+- Найди информацию о платежах и транзакциях
+  ожидалось: chinook_db.Invoice, chinook_db.InvoiceLine, files.Invoice.csv, files.InvoiceLine.csv
+  найдено: files.Invoice.csv, chinook_db.Invoice, chinook_db.InvoiceLine, chinook_db.Customer, chinook_db.Employee
+- В каких таблицах есть электронная почта?
+  ожидалось: chinook_db.Customer, chinook_db.Employee
+  найдено: chinook_db.Customer, chinook_db.InvoiceLine, files.Invoice.csv, chinook_db.Album, chinook_db.Invoice
+- Найди все таблицы с колонкой Email
+  ожидалось: chinook_db.Customer, chinook_db.Employee
+  найдено: chinook_db.InvoiceLine, chinook_db.PlaylistTrack, chinook_db.Playlist, chinook_db.Customer, files.Invoice.csv
+- Найди таблицу с информацией о заказах
+  ожидалось: chinook_db.Invoice, files.Invoice.csv
+  найдено: chinook_db.Playlist, chinook_db.PlaylistTrack, chinook_db.InvoiceLine, chinook_db.Customer, chinook_db.Invoice
+- Найди таблицы с информацией о транзакциях
+  ожидалось: chinook_db.InvoiceLine, files.InvoiceLine.csv
+  найдено: chinook_db.Invoice, chinook_db.InvoiceLine, chinook_db.PlaylistTrack, files.Invoice.csv, chinook_db.Playlist
+- Какие таблицы содержат адрес?
+  ожидалось: chinook_db.Customer, chinook_db.Employee, chinook_db.Invoice, files.Invoice.csv
+  найдено: chinook_db.InvoiceLine, chinook_db.Invoice, chinook_db.Customer, files.Invoice.csv, chinook_db.Playlist
+
+Неудачные запросы:
+- Найди жанры музыки
+  ожидалось: chinook_db.Genre
+  найдено: chinook_db.Album, chinook_db.Artist, chinook_db.Track, files.Track.parquet, chinook_db.Playlist
+
+Режим: hybrid
+Средний Precision@5: 0.350
+Средний Recall@5: 1.000
+
+Удачные запросы:
+- Где хранятся данные о клиентах?
+  найдено: chinook_db.Customer, chinook_db.Invoice, files.Invoice.csv, chinook_db.Employee, chinook_db.InvoiceLine
+- Найди информацию о платежах и транзакциях
+  найдено: files.Invoice.csv, chinook_db.Invoice, chinook_db.InvoiceLine, files.InvoiceLine.csv, chinook_db.Customer
+- В каких таблицах есть электронная почта?
+  найдено: chinook_db.Customer, chinook_db.Employee, chinook_db.InvoiceLine, files.Invoice.csv, chinook_db.Album
+- Где можно посмотреть информацию о сотрудниках?
+  найдено: chinook_db.Employee, chinook_db.Customer, chinook_db.InvoiceLine, chinook_db.Invoice, chinook_db.Artist
+- Найди таблицу с клиентами
+  найдено: chinook_db.Invoice, chinook_db.Customer, files.Invoice.csv, chinook_db.PlaylistTrack, chinook_db.InvoiceLine
+- Найди таблицу с сотрудниками
+  найдено: chinook_db.Employee, chinook_db.InvoiceLine, chinook_db.PlaylistTrack, chinook_db.Customer, chinook_db.Invoice
+- Найди все таблицы с колонкой Email
+  найдено: chinook_db.Customer, chinook_db.InvoiceLine, chinook_db.Employee, chinook_db.PlaylistTrack, chinook_db.Playlist
+- Найди таблицу с информацией о заказах
+  найдено: chinook_db.InvoiceLine, chinook_db.Invoice, files.Invoice.csv, files.InvoiceLine.csv, chinook_db.Playlist
+- Найди таблицы с информацией о транзакциях
+  найдено: chinook_db.InvoiceLine, chinook_db.Invoice, files.Invoice.csv, files.InvoiceLine.csv, chinook_db.PlaylistTrack
+- Где лежат музыкальные треки?
+  найдено: files.Track.parquet, chinook_db.PlaylistTrack, files.InvoiceLine.csv, chinook_db.Track, chinook_db.InvoiceLine
+- Покажи таблицы с альбомами
+  найдено: chinook_db.Album, chinook_db.Track, files.Track.parquet, chinook_db.PlaylistTrack, chinook_db.Artist
+- Найди данные об исполнителях
+  найдено: chinook_db.Artist, chinook_db.Album, chinook_db.Track, chinook_db.PlaylistTrack, chinook_db.Employee
+- В какой таблице есть телефон клиента?
+  найдено: chinook_db.Customer, chinook_db.Employee, chinook_db.Invoice, chinook_db.Track, files.Invoice.csv
+- Где хранятся плейлисты?
+  найдено: chinook_db.PlaylistTrack, chinook_db.Playlist, chinook_db.Album, chinook_db.Artist, files.InvoiceLine.csv
+- Найди жанры музыки
+  найдено: files.Track.parquet, chinook_db.Track, chinook_db.Genre, chinook_db.Album, chinook_db.Artist
+- Какие таблицы содержат адрес?
+  найдено: chinook_db.Invoice, files.Invoice.csv, chinook_db.Customer, chinook_db.Employee, chinook_db.InvoiceLine
+
+Частично удачные запросы:
+- нет
+
+Неудачные запросы:
+- нет

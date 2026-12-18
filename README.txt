@@ -1,27 +1,12 @@
-# DS/AI Search
+# Data Discovery Tool
 
-Проект для хранения и поиска метаданных источников данных.
+Основная инструкция находится в README.md.
 
-## Структура
+Установка:
+pip install -r requirements.txt
 
--src/ — основной код
--data/ — каталог метаданных
--tests/ — тесты
--main.py — запуск программы
--search_questions.py — тестовые вопросы
-
-## Установка
-
-Установить Python 3.
-
-Установить pytest:
-
-pip install pytest
-
-## Запуск
-
+Запуск:
 python main.py
 
-## Запуск тестов
-
+Тесты:
 pytest -v
