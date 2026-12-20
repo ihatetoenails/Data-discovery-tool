@@ -1,0 +1,8 @@
+catalog_path: data/catalog.json
+sample_size: 5
+
+sources:
+  chinook_db:
+    url: sqlite:///data/chinook.db
+  files:
+    path: data/files
