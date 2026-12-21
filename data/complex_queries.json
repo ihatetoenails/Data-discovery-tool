@@ -1,0 +1,17 @@
+[
+  {"id": "Q01", "text": "Где хранятся данные о клиентах?", "why_hard": "падеж «клиентах», нужен синоним customer", "hypothesis_objects": ["chinook:Customer"]},
+  {"id": "Q02", "text": "Найти информацию о платежах и транзакциях", "why_hard": "в каталоге нет таблицы платежей; транзакции по смыслу похожи на счета, но решения нет", "hypothesis_objects": ["chinook:Invoice", "chinook:InvoiceLine"]},
+  {"id": "Q03", "text": "В каких таблицах есть электронная почта?", "why_hard": "фраза «электронная почта» должна попасть в метку email", "hypothesis_objects": ["chinook:Customer:Email", "chinook:Employee:Email"]},
+  {"id": "Q04", "text": "Где можно посмотреть информацию о сотрудниках?", "why_hard": "падеж «сотрудниках», синоним employee", "hypothesis_objects": ["chinook:Employee"]},
+  {"id": "Q05", "text": "Какие телефоны есть у клиентов?", "why_hard": "две сущности и метка phone", "hypothesis_objects": ["chinook:Customer:Phone"]},
+  {"id": "Q06", "text": "Customer email and phone", "why_hard": "английский запрос к каталогу с русскими текстами", "hypothesis_objects": ["chinook:Customer:Email", "chinook:Customer:Phone"]},
+  {"id": "Q07", "text": "Персональные данные клиентов", "why_hard": "понятие «персональные данные» есть только в тексте таблиц с метками PII", "hypothesis_objects": ["chinook:Customer"]},
+  {"id": "Q08", "text": "Какие альбомы выпустил исполнитель?", "why_hard": "глагол «выпустил» не покрыт словарём; нужны связи Album и Artist", "hypothesis_objects": ["chinook:Album", "chinook:Artist"]},
+  {"id": "Q09", "text": "Треки какого жанра самые длинные?", "why_hard": "«длинные» означает длительность, а в каталоге колонка называется Milliseconds", "hypothesis_objects": ["chinook:Track", "chinook:Genre"]},
+  {"id": "Q10", "text": "Кто из клиентов живёт в Германии?", "why_hard": "«Германии» — значение в данных, а не имя в каталоге", "hypothesis_objects": ["chinook:Customer:Country"]},
+  {"id": "Q11", "text": "Даты рождения сотрудников", "why_hard": "синоним дата рождения и имя колонки BirthDate", "hypothesis_objects": ["chinook:Employee:BirthDate"]},
+  {"id": "Q12", "text": "Стоимость треков в плейлистах", "why_hard": "нужны две таблицы и синоним стоимости", "hypothesis_objects": ["chinook:Track:UnitPrice", "chinook:Playlist"]},
+  {"id": "Q13", "text": "Адреса клиентов и сотрудников", "why_hard": "одно слово находит две таблицы, нужно показать обе", "hypothesis_objects": ["chinook:Customer:Address", "chinook:Employee:Address"]},
+  {"id": "Q14", "text": "Какое название у альбома?", "why_hard": "слово «название» может относиться к Title, Name и другим колонкам", "hypothesis_objects": ["chinook:Album:Title"]},
+  {"id": "Q15", "text": "Сколько строк в таблице со счетами?", "why_hard": "запрос о числе строк, а в тексте документа число строк только одно из полей", "hypothesis_objects": ["chinook:Invoice"]}
+]
