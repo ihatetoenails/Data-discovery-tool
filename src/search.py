@@ -287,22 +287,46 @@ class SearchEngine:
 _ENGINE = None
 
 
-def load_engine(catalog_path="data/catalog.json", use_semantic=True):
+def load_engine(
+    catalog_path="data/catalog.json",
+    use_semantic=True,
+    catalog=None
+):
+    """
+    Загружает поисковый движок.
+    Если catalog передан, используется уже загруженный
+    объект каталога.
+    """
+
     global _ENGINE
 
-    catalog = DataCatalog()
-    catalog.load_from_json(catalog_path)
-    _ENGINE = SearchEngine(catalog, use_semantic=use_semantic)
+    if catalog is None:
+        catalog = DataCatalog()
+        catalog.load_from_json(catalog_path)
+
+    _ENGINE = SearchEngine(
+        catalog,
+        use_semantic=use_semantic
+    )
+
     return _ENGINE
 
+def search(query, top_k=10, mode="hybrid"):
+    """
+    Выполняет поиск через загруженный поисковый движок.
+    По умолчанию используется гибридный режим.
+    """
 
-def search(query: str, top_k: int = 10) -> dict:
-    engine = _ENGINE
+    if _ENGINE is None:
+        raise RuntimeError(
+            "Поисковый движок не загружен. Сначала вызовите load_engine()."
+        )
 
-    if engine is None:
-        engine = load_engine()
-
-    return engine.search(query, top_k=top_k, mode="hybrid")
+    return _ENGINE.search(
+        query=query,
+        top_k=top_k,
+        mode=mode
+    )
 
 
 def save_search_result(result, filename):
